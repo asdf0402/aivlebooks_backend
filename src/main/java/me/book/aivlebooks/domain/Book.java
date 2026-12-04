@@ -37,7 +37,8 @@ public class Book {
     @Column(name = "content", columnDefinition = "TEXT")
     private String content;
 
-    @Column(name = "cover_image_url")
+    @Lob
+    @Column(name = "cover_image_url", columnDefinition = "TEXT")
     private String coverImageUrl;
 
     @CreationTimestamp
