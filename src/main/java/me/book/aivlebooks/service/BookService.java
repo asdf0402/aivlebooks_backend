@@ -13,18 +13,17 @@ import lombok.RequiredArgsConstructor;
 import me.book.aivlebooks.domain.Book;
 //import me.book.aivlebooks.exception.BookNotFoundException;
 //import me.book.aivlebooks.repository.BookRepository;
-import me.book.aivlebooks.repository.BookRepository;
+import me.book.aivlebooks.repository.BookRepository_backup;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true) // BookService default는 readOnly
 public class BookService {
-    private final BookRepository bookRepository;
+    private final BookRepository_backup bookRepository;
 
     // 1. 전체 목록.
     public List<Book> findAll() {
