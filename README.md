@@ -475,7 +475,7 @@ Query: page=1&size=20
 
 도서 수정 및 삭제는 등록자만 가능하다. 인증된 다른 사용자의 접근에 대한 HTTP 403 처리 방식은 엑셀에 명시되어 있지 않으므로 팀 협의 후 상세 명세에 반영한다.
 
-## 4. 백엔드 아키텍처 및 소스 코드 골격 (예정)
+## 4. 백엔드 아키텍처 및 소스 코드 골격
 
 ### 4.1. 요청 처리 흐름
 
@@ -494,15 +494,38 @@ Controller는 HTTP 요청과 응답을 담당하고, Service는 비즈니스 로
 
 **역할:** BOOKS 테이블의 데이터 접근 계층.
 
-- UUID 기반 도서 조회, 등록, 수정, 삭제
-- 검색어 및 카테고리 조건 조회
-- 정렬과 페이지네이션
+**파일 경로:** `src/main/java/me/book/aivlebooks/repository/BookRepository.java`
+
+팀원이 작성한 `main` 브랜치의 Repository 골격이다. Spring Data JPA의 `JpaRepository<Book, UUID>`를 상속하여 기본 CRUD 및 정렬, 페이지네이션 기능을 제공한다.
 
 ```java
-// TODO: BookRepository 소스 코드 골격 추가
+package me.book.aivlebooks.repository;
+
+import me.book.aivlebooks.domain.Book;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.UUID;
+
+public interface BookRepository extends JpaRepository<Book, UUID> {
+
+}
 ```
 
-### 4.3. BookService.java
+| 기본 메서드 | 설명 |
+| --- | --- |
+| `findAll()` | 전체 도서 조회 |
+| `findAll(Pageable pageable)` | 페이지네이션 및 정렬 적용 조회 |
+| `findById(UUID id)` | 도서 ID로 단건 조회 |
+| `save(Book book)` | 도서 등록 및 수정 |
+| `deleteById(UUID id)` | 도서 ID로 삭제 |
+| `existsById(UUID id)` | 도서 존재 여부 확인 |
+
+별도의 검색어 및 카테고리 조건 조회 메서드는 아직 작성되지 않았다. 도서 목록 API 구현 시 추가할 예정이다.
+
+**Book 엔티티와 ERD의 차이:** 현재 `domain/Book.java`에는 `id`, `title`, `author`, `category`, `content`, `coverImageUrl`, `createdAt`, `updatedAt`이 정의되어 있다. ERD 및 API 명세에 포함된 `user_id`, `view_count`, `like_count`에 대응하는 엔티티 필드는 아직 없으므로 추후 연동이 필요하다. 날짜 필드는 현재 `LocalDateTime`이며 API 응답의 UTC 변환 방식도 구현 시 확정한다.
+
+### 4.3. BookService.java (예정)
 
 **역할:** 도서 관련 비즈니스 로직 처리.
 
@@ -516,7 +539,7 @@ Controller는 HTTP 요청과 응답을 담당하고, Service는 비즈니스 로
 // TODO: BookService 소스 코드 골격 추가
 ```
 
-### 4.4. BookController.java
+### 4.4. BookController.java (예정)
 
 **역할:** 도서 REST API의 요청 매핑 및 응답 반환.
 
@@ -533,17 +556,52 @@ Controller는 HTTP 요청과 응답을 담당하고, Service는 비즈니스 로
 
 **역할:** 프론트엔드와 백엔드 간 교차 출처 요청 허용.
 
-- 허용 Origin은 실제 프론트엔드 주소를 기준으로 설정
-- 허용 Method: GET, POST, PUT, PATCH, DELETE, OPTIONS
-- Authorization 및 Content-Type 헤더 허용
-- Spring Security 사용 시 CORS 설정과 연동
-- 쿠키 기반 요청을 사용하는 경우에만 credentials 정책을 검토하며, 전체 Origin 허용과 함께 사용하지 않는다.
+**파일 경로:** `src/main/java/me/book/aivlebooks/config/WebConfig.java`
+
+팀원이 작성한 CORS 설정을 기준으로 하며, 패키지 선언은 프로젝트 경로에 맞게 `me.book.aivlebooks.config`로 변경할 예정이다. 아래 코드는 해당 패키지 변경 예정 사항만 반영한 것이다.
 
 ```java
-// TODO: WebConfig(CORS) 소스 코드 골격 추가
+package me.book.aivlebooks.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+
+        registry.addMapping("/**")
+                .allowedOrigins("http://localhost:5173")
+                .allowedMethods(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "PATCH",
+                        "DELETE",
+                        "OPTIONS"
+                )
+                .allowedHeaders("*")
+                .allowCredentials(true)
+                .maxAge(3600);
+    }
+}
 ```
 
-### 4.6. application.yml
+| 설정 | 값 | 설명 |
+| --- | --- | --- |
+| `addMapping` | `/**` | 전체 경로에 CORS 적용 |
+| `allowedOrigins` | `http://localhost:5173` | 로컬 프론트엔드 Origin 허용 |
+| `allowedMethods` | GET, POST, PUT, PATCH, DELETE, OPTIONS | 허용 HTTP Method |
+| `allowedHeaders` | `*` | Authorization, Content-Type 등 모든 요청 헤더 허용 |
+| `allowCredentials` | `true` | 자격 증명 포함 요청 허용 |
+| `maxAge` | `3600` | Preflight 응답 캐시 시간(초) |
+
+배포 환경에서는 실제 프론트엔드 Origin을 반영하고, Spring Security 사용 시 CORS 설정과 연동한다. 인증 방식에 따라 credentials 허용 필요성을 검토한다.
+
+### 4.6. application.yml (예정)
 
 **역할:** Spring Boot 애플리케이션 실행 환경 설정.
 
@@ -557,3 +615,4 @@ Controller는 HTTP 요청과 응답을 담당하고, Service는 비즈니스 로
 # TODO: 실제 application.yml 골격 추가
 ```
 
+> 개발 상태: Repository와 CORS 설정은 2026-12-04 기준 GitHub `main`의 소스 코드를 참고했다. WebConfig의 패키지 변경은 예정 사항이며, API 상세 명세는 설계 기준이다. 전체 API의 구현 및 실행 테스트가 완료되었다는 의미는 아니다.
