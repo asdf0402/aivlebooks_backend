@@ -15,17 +15,18 @@ public class LikesApiController {
     private final LikesService likesService;
 
     @GetMapping("/likes_list")
-    public List<Likes> get_likes(@RequestParam UUID user_id) {
+    public List<Likes> get_likes(@RequestParam String user_id) {
         return likesService.get_likes(user_id);
     }
 
     @PostMapping("/likes_list/{book_id}")
-    public Likes create_likes(@RequestParam UUID user_id, @RequestParam UUID book_id) {
+    public Likes create_likes(@RequestParam String user_id, @PathVariable UUID book_id) {
         return likesService.create_likes(user_id, book_id);
     }
 
-    @DeleteMapping("likes_list/{book_id}")
-    public ResponseEntity<Void> delete_likes(@RequestParam UUID user_id, @RequestParam UUID book_id) {
+    @DeleteMapping("/likes_list/{book_id}")
+    public ResponseEntity<Void> delete_likes(@RequestParam String user_id, @PathVariable UUID book_id) {
         likesService.delete_likes(user_id, book_id);
+        return ResponseEntity.noContent().build();
     }
 }
