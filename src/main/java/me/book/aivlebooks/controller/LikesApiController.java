@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.UUID;
 
 @RequiredArgsConstructor
 @RestController
@@ -20,12 +19,12 @@ public class LikesApiController {
     }
 
     @PostMapping("/likes_list/{book_id}")
-    public Likes create_likes(@RequestParam String user_id, @PathVariable UUID book_id) {
+    public Likes create_likes(@RequestParam String user_id, @PathVariable Long book_id) {
         return likesService.create_likes(user_id, book_id);
     }
 
     @DeleteMapping("/likes_list/{book_id}")
-    public ResponseEntity<Void> delete_likes(@RequestParam String user_id, @PathVariable UUID book_id) {
+    public ResponseEntity<Void> delete_likes(@RequestParam String user_id, @PathVariable Long book_id) {
         likesService.delete_likes(user_id, book_id);
         return ResponseEntity.noContent().build();
     }

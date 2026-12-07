@@ -7,7 +7,6 @@ import me.book.aivlebooks.repository.LikesRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.UUID;
 
 @RequiredArgsConstructor
 @Service
@@ -18,7 +17,7 @@ public class LikesService {
         return likesRepository.findByUserId(user_id);
     }
 
-    public Likes create_likes(String user_id, UUID book_id) {
+    public Likes create_likes(String user_id, Long book_id) {
         Likes newLikes = new Likes();
         newLikes.setUserId(user_id);
         newLikes.setBookId(book_id);
@@ -29,7 +28,7 @@ public class LikesService {
     }
 
     @Transactional
-    public void delete_likes(String user_id, UUID book_id) {
+    public void delete_likes(String user_id, Long book_id) {
         likesRepository.deleteByUserIdAndBookId(user_id, book_id);
     }
 }

@@ -21,9 +21,9 @@ import java.util.UUID;
 public class Book {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", updatable = false)
-    private UUID id;
+    private Long id;
 
     @Column(name = "title", nullable = false)
     @NotBlank(message = "제목을 입력해주세요.")

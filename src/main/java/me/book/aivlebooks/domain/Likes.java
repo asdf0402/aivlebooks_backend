@@ -27,7 +27,7 @@ public class Likes {
     private String userId;
 
     @Column(name = "book_id", nullable = false)
-    private UUID bookId;
+    private Long bookId;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false)

@@ -10,5 +10,5 @@ import java.util.UUID;
 @Repository
 public interface LikesRepository extends JpaRepository<Likes, UUID> {
     List<Likes> findByUserId(String userId);
-    void deleteByUserIdAndBookId(String userId, UUID bookId);
+    void deleteByUserIdAndBookId(String userId, Long bookId);
 }
