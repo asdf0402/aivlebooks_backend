@@ -8,7 +8,7 @@ package me.book.aivlebooks.service;
 
 import lombok.RequiredArgsConstructor;
 import me.book.aivlebooks.domain.Book;
-import me.book.aivlebooks.exception.BookNotFoundException;
+//import me.book.aivlebooks.exception.BookNotFoundException;
 import me.book.aivlebooks.repository.BookRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,7 +29,7 @@ public class BookService {
     }
 
     // 2. 상세 정보.
-    public Book findById(Long id) {
+    public Book findById(UUID id) {
         return null;
         /*
         return bookRepository.findById(id)
@@ -48,7 +48,7 @@ public class BookService {
 
     // 4. 정보 수정
     @Transactional
-    public Book update(Long id, Book request) {
+    public Book update(UUID id, Book request) {
         Book target = findById(id);
 
         if (request.getTitle() != null && !request.getTitle().isBlank()) {
@@ -72,7 +72,7 @@ public class BookService {
 
     // 5. 도서 삭제
     @Transactional
-    public void delete(Long id) {
+    public void delete(UUID id) {
         Book target = findById(id);
         /*
         bookRepository.delete(target);
