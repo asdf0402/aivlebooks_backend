@@ -2,7 +2,7 @@ package me.book.aivlebooks.service;
 
 import lombok.RequiredArgsConstructor;
 import me.book.aivlebooks.domain.Book;
-import me.book.aivlebooks.exception.BookNotFoundException;
+//import me.book.aivlebooks.exception.BookNotFoundException;
 import me.book.aivlebooks.repository.BookRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,8 +24,9 @@ public class BookService {
 
     // 상세 조회 (GET /books/{id})
     public Book getBookDetail(Long id) {
-        return bookRepository.findById(id)
-                .orElseThrow(() -> new BookNotFoundException("도서를 찾을 수 없습니다. id=" + id));
+        return bookRepository.findById(id);
+//        return bookRepository.findById(id)
+//                .orElseThrow(() -> new BookNotFoundException("도서를 찾을 수 없습니다. id=" + id));
     }
     public Book findById(Long id) { return getBookDetail(id); } // 별칭
 
@@ -62,9 +63,9 @@ public class BookService {
     // 도서 삭제 (DELETE /books/{id})
     @Transactional
     public void deleteBook(Long id) {
-        if (!bookRepository.existsById(id)) {
-            throw new BookNotFoundException("삭제할 도서를 찾을 수 없습니다. id=" + id);
-        }
+//        if (!bookRepository.existsById(id)) {
+//            throw new BookNotFoundException("삭제할 도서를 찾을 수 없습니다. id=" + id);
+//        }
         bookRepository.deleteById(id);
     }
     public void delete(Long id) { deleteBook(id); } // 별칭
