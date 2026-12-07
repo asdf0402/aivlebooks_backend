@@ -13,14 +13,14 @@ import java.util.List;
 public class LikesService {
     private final LikesRepository likesRepository;
 
-    public List<Likes> get_likes(String user_id) {
-        return likesRepository.findByUserId(user_id);
+    public List<Likes> get_likes(String userId) {
+        return likesRepository.findByUserId(userId);
     }
 
-    public Likes create_likes(String user_id, Long book_id) {
+    public Likes create_likes(String userId, Long bookId) {
         Likes newLikes = new Likes();
-        newLikes.setUserId(user_id);
-        newLikes.setBookId(book_id);
+        newLikes.setUserId(userId);
+        newLikes.setBookId(bookId);
 
         likesRepository.save(newLikes);
 
@@ -28,7 +28,7 @@ public class LikesService {
     }
 
     @Transactional
-    public void delete_likes(String user_id, Long book_id) {
-        likesRepository.deleteByUserIdAndBookId(user_id, book_id);
+    public void delete_likes(String userId, Long bookId) {
+        likesRepository.deleteByUserIdAndBookId(userId, bookId);
     }
 }

@@ -13,19 +13,19 @@ import java.util.List;
 public class LikesApiController {
     private final LikesService likesService;
 
-    @GetMapping("/likes_list")
-    public List<Likes> get_likes(@RequestParam String user_id) {
-        return likesService.get_likes(user_id);
+    @GetMapping("/likes_list/{userId}")
+    public List<Likes> get_likes(@PathVariable String userId) {
+        return likesService.get_likes(userId);
     }
 
-    @PostMapping("/likes_list/{book_id}")
-    public Likes create_likes(@RequestParam String user_id, @PathVariable Long book_id) {
-        return likesService.create_likes(user_id, book_id);
+    @PostMapping("/likes_list/{userId}/{bookId}")
+    public Likes create_likes(@PathVariable String userId, @PathVariable Long bookId) {
+        return likesService.create_likes(userId, bookId);
     }
 
-    @DeleteMapping("/likes_list/{book_id}")
-    public ResponseEntity<Void> delete_likes(@RequestParam String user_id, @PathVariable Long book_id) {
-        likesService.delete_likes(user_id, book_id);
+    @DeleteMapping("/likes_list/{userId}/{bookId}")
+    public ResponseEntity<Void> delete_likes(@PathVariable String userId, @PathVariable Long bookId) {
+        likesService.delete_likes(userId, bookId);
         return ResponseEntity.noContent().build();
     }
 }
