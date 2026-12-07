@@ -24,10 +24,9 @@ public class BookService {
 
     // 상세 조회 (GET /books/{id})
     public Book getBookDetail(Long id) {
-        return bookRepository.findById(id);
-//        return bookRepository.findById(id)
-//                .orElseThrow(() -> new BookNotFoundException("도서를 찾을 수 없습니다. id=" + id));
+        return bookRepository.findById(id).orElse(null);
     }
+
     public Book findById(Long id) { return getBookDetail(id); } // 별칭
 
     // 도서 등록 (POST /books)
