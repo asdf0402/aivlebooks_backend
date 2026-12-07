@@ -1,6 +1,7 @@
 package me.book.aivlebooks.domain;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,7 +10,6 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Entity
 @Getter
@@ -20,21 +20,25 @@ import java.util.UUID;
 public class Book {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", updatable = false)
-    private UUID id;
+    private Long id;
 
     @Column(name = "title", nullable = false)
+    @NotBlank(message = "제목을 입력해주세요.")
     private String title;
 
-    @Column(name = "author")
+    @Column(name = "author", nullable = false)
+    @NotBlank(message = "작가명을 입력해주세요.")
     private String author;
 
-    @Column(name = "category")
+    @Column(name = "category", nullable = false)
+    @NotBlank(message = "장르를 선택해주세요.")
     private String category;
 
     @Lob
-    @Column(name = "content", columnDefinition = "TEXT")
+    @Column(name = "content", columnDefinition = "TEXT", nullable = false)
+    @NotBlank(message = "내용을 입력해주세요.")
     private String content;
 
     @Lob
