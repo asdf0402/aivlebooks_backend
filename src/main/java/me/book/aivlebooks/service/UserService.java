@@ -4,6 +4,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import me.book.aivlebooks.domain.User;
 import me.book.aivlebooks.dto.AddUserRequest;
+import me.book.aivlebooks.exception.DuplicateUsernameException;
 import me.book.aivlebooks.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,7 @@ public class UserService {
     @Transactional
     public String save(AddUserRequest dto) {
         if (userRepository.existsByUsername(dto.getUsername())) {
-            throw new IllegalArgumentException("이미 사용 중인 아이디입니다.");
+            throw new DuplicateUsernameException();
         }
 
         User user = new User();
