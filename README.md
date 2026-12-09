@@ -24,11 +24,11 @@
 
 | 이름 | 팀 내 역할 | 백엔드 및 프로젝트 담당 업무 |
 | :--- | :--- | :--- |
-| **양준원** | 조장 | 예외 처리 아키텍처 수립 (`GlobalExceptionHandler`, `BookNotFoundException` 등), <br/> Full-stack 연동 검증 및 케이스별 QA |
-| **서승준** | 발표자 / PM | 프로젝트 관리 및 API 정의서 설계, 발표 자료 총괄 |
-| **남도현** | PPT 제작 | ERD 설계, <br/> Spring Security 기반 회원가입/로그인 인증(`User`, `UserService`, `WebSecurityConfig`), <br/> 좋아요(`Likes`) 엔티티 및 API 구현 |
-| **남건우** | 검토 담당자 | `BookController` CUD API 구현 및 검토, <br/> `Prompt` 엔티티·리포지토리·컨트롤러 구현, 커스텀 프롬프트 API 연동 |
-| **이은수** | 서기 | `BookService` 로직 구현, <br/> 도서 엔티티 `@Lob` Base64 텍스트 컬럼 튜닝, <br/> 회의록 및 README 정리 |
+| **양준원** | 조장 | 1. 예외 처리 아키텍처 수립 (`GlobalExceptionHandler`, `BookNotFoundException` 등), <br/> 2. Full-stack 연동 케이스별 QA |
+| **서승준** | 발표자 / PM | 1. 프로젝트 관리 및 API 정의서 설계, <br/> 2. AI / 프론트 연동 <br/> 3. UI 추가 사전 테스트|
+| **남도현** | PPT 제작 | 1. ERD 설계, <br/> 2. Spring Security 기반 회원가입/로그인 인증(`User`, `UserService`, `WebSecurityConfig`), <br/> 3. 좋아요(`Likes`) 엔티티 및 API 구현 |
+| **남건우** | 검토 담당자 | 1. `BookController` CUD API 구현 및 검토, <br/> 2. `Prompt` 엔티티·리포지토리·컨트롤러 구현, 커스텀 프롬프트 API 연동 |
+| **이은수** | 서기 | 1. `BookService` 로직 구현, <br/> 2. 도서 엔티티 `@Lob` Base64 텍스트 컬럼 튜닝, <br/> 3. 전체 회의록 및 README 정리 |
 
 ---
 
