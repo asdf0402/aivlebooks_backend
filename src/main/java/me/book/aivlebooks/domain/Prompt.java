@@ -28,11 +28,6 @@ public class Prompt {
     private String content;
 
     @Column(nullable = false)
-    private String userId= "Guest";
+    private String userId;
 
-    @PrePersist public void prePersist() {
-        if(this.userId== null|| this.userId.isBlank()) {
-            this.userId= "Guest";
-        }
-    }
 }
