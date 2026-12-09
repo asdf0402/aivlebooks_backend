@@ -1,4 +1,4 @@
-# ⚙️ AIVLE BOOKS (Backend)
+# AIVLE BOOKS (Backend)
 
 > **KT 에이블스쿨 10기 5차 미니프로젝트 (AI트랙 03반 10조)**  
 > **프로젝트 기간:** 2026.12.04 ~ 2026.12.09 (미니프로젝트 4 프론트엔드에 이은 백엔드 구축)  
@@ -6,9 +6,9 @@
 
 ---
 
-## 📖 1. 프로젝트 개요
+## 1. 프로젝트 개요
 
-**AIVLE BOOKS Backend**는 미니프로젝트 4에서 개발된 React 프론트엔드의 Mock 서버(`json-server`)를 대체하여 엔터프라이즈급의 신뢰성과 확장성을 갖춘 **Spring Boot REST API 백엔드 서버**입니다.
+**AIVLE BOOKS Backend**는 미니프로젝트 4에서 개발된 React 프론트엔드의 Mock 서버(`json-server`)를 대체하여 확장성을 갖춘 **Spring Boot REST API 백엔드 서버**입니다.
 
 - **도서 관리(Books):** 장르별 도서 목록 조회, 상세 조회, 신규 도서 등록, 도서 정보 수정, 도서 삭제
 - **사용자 인증 및 인가(Security):** Spring Security 기반 세션 인증(`JSESSIONID`), BCrypt 비밀번호 암호화, 회원가입 및 로그인/로그아웃
@@ -18,21 +18,21 @@
 
 ---
 
-## 👥 2. 팀원 및 역할 분담 (R&R)
+## 2. 팀원 및 역할 분담 (R&R)
 
-### 📌 미니프로젝트 5 백엔드 및 통합 R&R
+### 미니프로젝트 5 백엔드 및 통합 R&R
 
 | 이름 | 팀 내 역할 | 백엔드 및 프로젝트 담당 업무 |
 | :--- | :--- | :--- |
-| **양준원** | 조장 | 예외 처리 아키텍처 수립 (`GlobalExceptionHandler`, `BookNotFoundException` 등), Full-stack 연동 검증 및 케이스별 QA |
+| **양준원** | 조장 | 예외 처리 아키텍처 수립 (`GlobalExceptionHandler`, `BookNotFoundException` 등), <br/> Full-stack 연동 검증 및 케이스별 QA |
 | **서승준** | 발표자 / PM | 프로젝트 관리 및 API 정의서 설계, 발표 자료 총괄 |
-| **남도현** | PPT 제작 | ERD 설계, Spring Security 기반 회원가입/로그인 인증(`User`, `UserService`, `WebSecurityConfig`), 좋아요(`Likes`) 엔티티 및 API 구현 |
-| **남건우** | 검토 담당자 | `BookController` CUD API 구현 및 검토, `Prompt` 엔티티·리포지토리·컨트롤러 구현, 커스텀 프롬프트 API 연동 |
-| **이은수** | 서기 | `BookService` 비즈니스 로직(조회, CUD) 구현, 도서 엔티티 `@Lob` Base64 텍스트 컬럼 튜닝, 회의록 및 README 정리 |
+| **남도현** | PPT 제작 | ERD 설계, <br/> Spring Security 기반 회원가입/로그인 인증(`User`, `UserService`, `WebSecurityConfig`), <br/> 좋아요(`Likes`) 엔티티 및 API 구현 |
+| **남건우** | 검토 담당자 | `BookController` CUD API 구현 및 검토, <br/> `Prompt` 엔티티·리포지토리·컨트롤러 구현, 커스텀 프롬프트 API 연동 |
+| **이은수** | 서기 | `BookService` 로직 구현, <br/> 도서 엔티티 `@Lob` Base64 텍스트 컬럼 튜닝, <br/> 회의록 및 README 정리 |
 
 ---
 
-## 🛠 3. 기술 스택 (Tech Stack)
+## 3. 기술 스택 (Tech Stack)
 
 | 구분 | 기술 / 라이브러리 | 버전 | 용도 및 설명 |
 | :--- | :--- | :--- | :--- |
@@ -82,7 +82,7 @@ aivlebooks_backend/
     │   │   │   ├── LikesRepository.java
     │   │   │   ├── PromptRepository.java
     │   │   │   └── UserRepository.java
-    │   │   └── service/                    # 비즈니스 로직 계층
+    │   │   └── service/                    
     │   │       ├── BookService.java
     │   │       ├── LikesService.java
     │   │       ├── PromptService.java
@@ -96,7 +96,7 @@ aivlebooks_backend/
 
 ---
 
-## 🗄 5. ERD 및 데이터베이스 설계
+## 5. ERD 및 데이터베이스 설계
 
 인메모리 H2 데이터베이스(`jdbc:h2:mem:bookdb`)를 활용하며, JPA `ddl-auto: create`를 통해 부팅 시 자동 생성됩니다.
 
@@ -140,7 +140,7 @@ erDiagram
     }
 ```
 
-### 💡 엔티티 설계 주요 기술 포인트
+### 엔티티 설계 주요 기술 포인트
 - **대용량 Base64 이미지 처리 (`@Lob` & `columnDefinition = "TEXT"`):**  
   AI 표지 이미지는 2~3MB 수준의 Base64 Data URL 문자열로 전달되므로, 기본 `VARCHAR(255)` 한계를 극복하기 위해 `Book` 엔티티의 `coverImageUrl`과 `content` 컬럼을 `@Lob` 및 `TEXT` 타입으로 매핑했습니다.
 - **아이디 식별 체계 최적화:**  
@@ -148,7 +148,7 @@ erDiagram
 
 ---
 
-## 📡 6. REST API 명세서
+## 6. REST API 명세서
 
 - **Base URL:** `http://localhost:8080`
 - **통신 프로토콜:** HTTP/JSON, 세션 쿠키 인증(`credentials: include`)
@@ -158,41 +158,41 @@ erDiagram
 
 | Method | Endpoint | 설명 | 인증 필요 | 요청 본문 / 파라미터 | 응답 상태 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| `POST` | `/signup` | 신규 회원가입 | ❌ | `{ "username": "id", "password": "pw" }` | `201 Created` / `400` / `409` |
-| `POST` | `/login` | 로그인 (세션 발급) | ❌ | `form-urlencoded` (`username`, `password`) | `200 OK` (쿠키 발급) / `400` / `401` |
-| `POST` | `/logout` | 로그아웃 (세션 무효화) | ❌ | - | `200 OK` |
-| `GET` | `/me` | 현재 세션 사용자 확인 | ⭕ | - | `200 OK` (`{ "username": "id" }`) / `401` |
+| `POST` | `/signup` | 신규 회원가입 | X | `{ "username": "id", "password": "pw" }` | `201 Created` / `400` / `409` |
+| `POST` | `/login` | 로그인 (세션 발급) | X | `form-urlencoded` (`username`, `password`) | `200 OK` (쿠키 발급) / `400` / `401` |
+| `POST` | `/logout` | 로그아웃 (세션 무효화) | X | - | `200 OK` |
+| `GET` | `/me` | 현재 세션 사용자 확인 | O | - | `200 OK` (`{ "username": "id" }`) / `401` |
 
 ### 2) 도서 관리 API (`/books`)
 
 | Method | Endpoint | 설명 | 인증 필요 | 요청 본문 / 파라미터 | 응답 상태 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| `GET` | `/books` | 전체 도서 목록 조회 | ❌ | - | `200 OK` (Book 목록) |
-| `GET` | `/books/{id}` | 도서 상세 정보 조회 | ❌ | Path Variable: `id` (Long) | `200 OK` (Book 객체) / `404` |
-| `POST` | `/books` | 신규 도서 등록 | ⭕ | `{ "title", "author", "category", "content", "coverImageUrl" }` | `201 Created` (생성된 Book) / `400` |
-| `PATCH` | `/books/{id}` | 도서 정보 또는 표지 수정 | ⭕ | 수정할 필드 JSON | `200 OK` (수정된 Book) / `404` |
-| `DELETE`| `/books/{id}` | 도서 삭제 | ⭕ | Path Variable: `id` (Long) | `204 No Content` / `404` |
+| `GET` | `/books` | 전체 도서 목록 조회 | X | - | `200 OK` (Book 목록) |
+| `GET` | `/books/{id}` | 도서 상세 정보 조회 | X | Path Variable: `id` (Long) | `200 OK` (Book 객체) / `404` |
+| `POST` | `/books` | 신규 도서 등록 | O | `{ "title", "author", "category", "content", "coverImageUrl" }` | `201 Created` (생성된 Book) / `400` |
+| `PATCH` | `/books/{id}` | 도서 정보 또는 표지 수정 | O | 수정할 필드 JSON | `200 OK` (수정된 Book) / `404` |
+| `DELETE`| `/books/{id}` | 도서 삭제 | O | Path Variable: `id` (Long) | `204 No Content` / `404` |
 
 ### 3) 좋아요 API (`/likes_list`)
 
 | Method | Endpoint | 설명 | 인증 필요 | 요청 본문 / 파라미터 | 응답 상태 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| `GET` | `/likes_list/{userId}` | 유저의 좋아요 목록 조회 | ⭕ | Path Variable: `userId` (String) | `200 OK` (Likes 배열) |
-| `POST` | `/likes_list/{userId}/{bookId}` | 도서 좋아요 등록 | ⭕ | Path: `userId`, `bookId` | `200 OK` (생성된 Likes) |
-| `DELETE`| `/likes_list/{userId}/{bookId}` | 도서 좋아요 취소 | ⭕ | Path: `userId`, `bookId` | `204 No Content` |
+| `GET` | `/likes_list/{userId}` | 유저의 좋아요 목록 조회 | O | Path Variable: `userId` (String) | `200 OK` (Likes 배열) |
+| `POST` | `/likes_list/{userId}/{bookId}` | 도서 좋아요 등록 | O | Path: `userId`, `bookId` | `200 OK` (생성된 Likes) |
+| `DELETE`| `/likes_list/{userId}/{bookId}` | 도서 좋아요 취소 | O | Path: `userId`, `bookId` | `204 No Content` |
 
 ### 4) 커스텀 프롬프트 API (`/prompts`)
 
 | Method | Endpoint | 설명 | 인증 필요 | 요청 본문 / 파라미터 | 응답 상태 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| `GET` | `/prompts` | 내 프롬프트 목록 조회 | ⭕ | `@AuthenticationPrincipal` 기반 자동 조회 | `200 OK` (Prompt 배열) |
-| `POST` | `/prompts` | 커스텀 프롬프트 저장 | ⭕ | `{ "title": "제목", "content": "프롬프트 내용" }` | `201 Created` / `400` |
-| `PATCH` | `/prompts/{id}` | 프롬프트 수정 | ⭕ | 수정할 필드 JSON | `200 OK` / `404` |
-| `DELETE`| `/prompts/{id}` | 프롬프트 삭제 | ⭕ | Path Variable: `id` (Long) | `204 No Content` |
+| `GET` | `/prompts` | 내 프롬프트 목록 조회 | O | `@AuthenticationPrincipal` 기반 자동 조회 | `200 OK` (Prompt 배열) |
+| `POST` | `/prompts` | 커스텀 프롬프트 저장 | O | `{ "title": "제목", "content": "프롬프트 내용" }` | `201 Created` / `400` |
+| `PATCH` | `/prompts/{id}` | 프롬프트 수정 | O | 수정할 필드 JSON | `200 OK` / `404` |
+| `DELETE`| `/prompts/{id}` | 프롬프트 삭제 | O | Path Variable: `id` (Long) | `204 No Content` |
 
 ---
 
-## 🛡 7. 예외 처리 및 보안 아키텍처
+## 7. 예외 처리 및 보안 아키텍처
 
 ### 1) 전역 예외 처리 (`@RestControllerAdvice`)
 - **`BookNotFoundException` (404 Not Found):** 존재하지 않는 도서 ID 접근 시 명확한 에러 JSON 반환
@@ -206,7 +206,7 @@ erDiagram
 
 ---
 
-## 🚀 8. 서버 실행 방법
+## 8. 서버 실행 방법
 
 ### ① 사전 요구 사항
 - `JDK 17` 이상 설치
